@@ -1,4 +1,4 @@
-module "eccom_vpc" {
+module "ecomm_vpc" {
   source             = "./modules/vpc"
   vpc_cidr           = "10.0.0.0/16"
   public_subnet_cidr = "10.0.1.0/24"
@@ -7,7 +7,7 @@ module "eccom_vpc" {
 }
 
 
-module "login_ec2" {
+module "ecomm_ec2" {
   source                 = "./modules/ec2"
   ami                    = "ami-0cd977c8141478382"
   instance_type          = "t3.micro"

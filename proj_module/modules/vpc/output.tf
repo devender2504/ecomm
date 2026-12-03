@@ -8,5 +8,5 @@ output "public_subnet_id" {
 }
 
 output "public_sg_id" {
-  value = aws_security_group.public_sg_eccom
+  value = aws_security_group.public_sg_eccom.id
 }

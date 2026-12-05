@@ -21,7 +21,7 @@ variable "key_name" {
 
 variable "vpc_security_group_ids" {
     description = "Add Security Ids"
-    type        = string
+    type        = list(string)
 }
 
 variable "user_data" {

@@ -15,7 +15,7 @@ module "ecomm_ec2" {
   subnet_id = module.ecomm_vpc.public_subnet_id
   vpc_security_group_ids = [module.ecomm_vpc.public_sg_id]
   key_name = "test"
-  user_data = file("ecomm.sh")
+  user_data = file("ebs_shell.sh")
   instance_name = "ecomm"
 }
 

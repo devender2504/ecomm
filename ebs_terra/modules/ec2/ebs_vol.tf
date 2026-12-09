@@ -11,5 +11,5 @@ resource "aws_ebs_volume" "ebs_vol_ecomm" {
 resource "aws_volume_attachment" "ebs_att" {
   device_name = "/dev/sdf"
   volume_id   = aws_ebs_volume.ebs_vol_ecomm.id
-  instance_id = aws_instance..id
+  instance_id = aws_instance.ecomm_ec2.id
 }

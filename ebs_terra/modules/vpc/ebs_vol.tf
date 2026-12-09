@@ -66,7 +66,7 @@ resource "aws_vpc_security_group_ingress_rule" "ecomm_sg_assoc_shh" {
   security_group_id = aws_security_group.ecomm_sg.id
   cidr_ipv4         = "0.0.0.0/0"
   from_port         = 22
-  ip_protocol       = ""
+  ip_protocol       = "tcp"
   to_port           = 22
 }
 resource "aws_vpc_security_group_ingress_rule" "ecomm_sg_assoc_http" {

@@ -27,7 +27,7 @@ resource "aws_internet_gateway" "eccom-ig" {
 }
 
 resource "aws_route_table" "eccom-rt" {
-  vpc_id = aws_vpc.example.id
+  vpc_id = aws_vpc.eccom-vpc.id
 
   route {
     cidr_block = "0.0.0.0/0"
@@ -55,19 +55,21 @@ resource "aws_security_group" "eccom-sg-public" {
 }
 
 resource "aws_vpc_security_group_ingress_rule" "eccom-sg-assoc" {
-  security_group_id = aws_security_group.eccom-sg-public.id
   count             = length(var.public-sg)
-  cidr_ipv4         = var.public-sg[each.index].cidr
-  from_port         = var.public-sg[each.index].port
-  ip_protocol       = "tcp"
-  to_port           = var.public-sg[each.index].port
+  security_group_id = aws_security_group.eccom-sg-public.id
+
+  cidr_ipv4   = var.public-sg[count.index].cidr
+  from_port   = var.public-sg[count.index].port
+  ip_protocol = "tcp"
+  to_port     = var.public-sg[count.index].port
 }
 
 
 resource "aws_vpc_security_group_egress_rule" "eccom-sg-outbond" {
-  security_group_id = aws_security_group.ecomm_sg.id
+  security_group_id = aws_security_group.eccom-sg-public.id
   cidr_ipv4         = "0.0.0.0/0"
   ip_protocol      = "-1"
 }
+
 
 

@@ -10,11 +10,13 @@ module "eccom-vpc" {
 
 
 module "eccom-ec2" {
-    source = "./modules/ec2"
-    ami = "ami-0cd977c8141478382"
-    public-subnet-id = module.eccom-vpc.public_subnet_cidr.id
-    vpc_security_group_ids = [module.eccom-vpc.public_sg_id.id]
-    key_name = "test"
-    user_data = file("login.sh")
-    Instance_name = "eccom"
+  source = "./modules/ec2"
+
+  ami                    = "ami-0cd977c8141478382"
+  public-subnet-id       = module.eccom-vpc.public_subnet_cidr
+  vpc_security_group_ids = [module.eccom-vpc.public_sg_id]
+
+  key_name      = "test"
+  user_data     = file("login.sh")
+  Instance_name = "eccom"
 }

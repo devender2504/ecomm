@@ -23,7 +23,7 @@ variable "Instance_name" {
 
 variable "vpc_security_group_ids" {
   description = "Security Group For Instance"
-  type        = list(object)
+  type        = list(string)
 }
 
 variable "user_data" {
